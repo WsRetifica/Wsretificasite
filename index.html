@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WS Retífica — Franca, SP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,600;1,9..40,300&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --dark: #111214;
+      --surface: #17191d;
+      --border: rgba(255,255,255,0.07);
+      --text: #e8e8e8;
+      --muted: #7a7f8a;
+      --green: #22c55e;
+      --blue: #3b82f6;
+      --pink: #ec4899;
+      --accent: #00d4ff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,10,0.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1.2rem; letter-spacing: 0.05em; color: #fff; text-decoration: none; }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.75rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridDrift 20s linear infinite;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 800px; height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,212,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    @keyframes gridDrift { from { background-position: 0 0; } to { background-position: 60px 60px; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-eyebrow { font-family: 'Orbitron', monospace; font-size: 0.68rem; letter-spacing: 0.3em; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; position: relative; z-index: 1; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 10vw, 8.5rem); line-height: 0.92; letter-spacing: 0.02em; color: #fff; position: relative; z-index: 1; opacity: 0; animation: fadeUp 0.7s ease 0.4s forwards; }
+    .hero-title .accent { color: var(--accent); }
+    .hero-title .block { display: block; }
+    .hero-slogan { font-family: 'Bebas Neue', sans-serif; font-size: clamp(1.1rem, 2.5vw, 1.6rem); letter-spacing: 0.12em; color: var(--muted); margin-top: 1rem; position: relative; z-index: 1; opacity: 0; animation: fadeUp 0.6s ease 0.6s forwards; }
+    .hero-slogan strong { color: #fff; }
+    .hero-line { width: 80px; height: 2px; background: linear-gradient(90deg, var(--accent), var(--blue)); margin: 1.5rem auto; opacity: 0; animation: fadeUp 0.5s ease 0.75s forwards; position: relative; z-index: 1; }
+
+    .hero-trust { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; opacity: 0; animation: fadeUp 0.6s ease 0.9s forwards; position: relative; z-index: 1; }
+    .trust-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+    .trust-item span { color: var(--accent); font-size: 1rem; }
+
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; opacity: 0; animation: fadeUp 0.7s ease 1.1s forwards; position: relative; z-index: 1; }
+
+    .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.75rem; border-radius: 4px; font-size: 0.875rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; transition: transform 0.2s, filter 0.2s, box-shadow 0.2s; border: none; cursor: pointer; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.12); }
+    .btn-green   { background: var(--green); color: #fff; box-shadow: 0 4px 24px rgba(34,197,94,0.35); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.22); }
+    .btn-outline:hover { border-color: #fff; }
+    .btn-pink    { background: var(--pink); color: #fff; box-shadow: 0 4px 24px rgba(236,72,153,0.3); }
+
+    /* SECTION BASE */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label { font-family: 'Orbitron', monospace; font-size: 0.62rem; letter-spacing: 0.35em; color: var(--accent); text-transform: uppercase; margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1; color: #fff; margin-bottom: 1rem; }
+    .section-desc { color: var(--muted); max-width: 560px; font-size: 1rem; line-height: 1.75; }
+
+    /* SOBRE */
+    #sobre { background: var(--dark); }
+    .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .engine-box { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2.25rem; position: relative; overflow: hidden; }
+    .engine-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--blue), transparent); }
+    .engine-icon { font-size: 3.5rem; margin-bottom: 1.25rem; display: block; }
+    .engine-stat { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid var(--border); }
+    .engine-stat:last-child { border-bottom: none; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .stat-val { font-family: 'Orbitron', monospace; font-size: 0.85rem; color: var(--accent); }
+    .sobre-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+    .badge { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.2); color: var(--accent); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.35rem 0.85rem; border-radius: 2px; text-transform: uppercase; }
+
+    .coleta-banner { margin-top: 2rem; background: linear-gradient(135deg, rgba(0,212,255,0.07), rgba(59,130,246,0.07)); border: 1px solid rgba(0,212,255,0.18); border-radius: 8px; padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .coleta-icon { font-size: 1.75rem; flex-shrink: 0; }
+    .coleta-title { font-weight: 700; color: #fff; margin-bottom: 0.2rem; font-size: 0.95rem; }
+    .coleta-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* SERVIÇOS */
+    #servicos { background: var(--black); }
+    .tabs { display: flex; gap: 0.5rem; margin: 2.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+    .tab-btn { background: none; border: none; color: var(--muted); font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.6rem 1.25rem; cursor: pointer; border-bottom: 2px solid transparent; transition: color 0.2s, border-color 0.2s; position: relative; bottom: -1px; }
+    .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .tab-btn:hover:not(.active) { color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .servicos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.1rem; }
+    .servico-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem; position: relative; overflow: hidden; transition: border-color 0.3s, transform 0.3s; }
+    .servico-card::before { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--accent), var(--blue)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+    .servico-card:hover { border-color: rgba(0,212,255,0.3); transform: translateY(-3px); }
+    .servico-card:hover::before { transform: scaleX(1); }
+    .servico-icon { font-size: 1.75rem; margin-bottom: 0.85rem; display: block; }
+    .servico-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: #fff; letter-spacing: 0.05em; margin-bottom: 0.4rem; }
+    .servico-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+    .peca-tag { display: inline-block; margin-top: 0.75rem; background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.25); color: var(--green); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; padding: 0.25rem 0.65rem; border-radius: 2px; text-transform: uppercase; }
+
+    /* DIFERENCIAIS */
+    #diferenciais { background: var(--dark); }
+    .diferenciais-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-top: 3rem; }
+    .diferencial { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+    .diferencial-icon { font-size: 1.5rem; flex-shrink: 0; width: 46px; height: 46px; background: rgba(0,212,255,0.07); border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+    .diferencial-title { font-weight: 700; font-size: 0.93rem; color: #fff; margin-bottom: 0.3rem; }
+    .diferencial-text { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+
+    .garantia-strip { margin-top: 2.5rem; background: linear-gradient(135deg, rgba(34,197,94,0.07), rgba(0,212,255,0.05)); border: 1px solid rgba(34,197,94,0.2); border-radius: 8px; padding: 1.5rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+    .garantia-num { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--green); line-height: 1; flex-shrink: 0; }
+    .garantia-label { font-weight: 700; color: #fff; margin-bottom: 0.25rem; }
+    .garantia-sub { font-size: 0.83rem; color: var(--muted); }
+
+    /* GALERIA */
+    #galeria { background: var(--black); }
+    .galeria-placeholder { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .foto-slot { background: var(--surface); border: 1px dashed rgba(0,212,255,0.18); border-radius: 8px; aspect-ratio: 4/3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; color: var(--muted); font-size: 0.78rem; text-align: center; transition: border-color 0.2s; }
+    .foto-slot:hover { border-color: rgba(0,212,255,0.45); }
+    .foto-slot .slot-icon { font-size: 2rem; opacity: 0.35; }
+
+    /* PAGAMENTO */
+    #pagamento { background: var(--dark); }
+    .pagamento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2.5rem; }
+    .pag-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 2rem 1.5rem; text-align: center; transition: border-color 0.3s, transform 0.3s; }
+    .pag-card:hover { border-color: rgba(0,212,255,0.25); transform: translateY(-3px); }
+    .pag-icon { font-size: 2.25rem; margin-bottom: 0.75rem; display: block; }
+    .pag-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; color: #fff; }
+    .pag-desc { font-size: 0.8rem; color: var(--muted); margin-top: 0.35rem; }
+
+    /* LOCALIZAÇÃO */
+    #localizacao { background: var(--black); }
+    .localizacao-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-top: 3rem; }
+    .map-frame { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; height: 280px; }
+    .map-frame iframe { width: 100%; height: 100%; border: 0; }
+    .loc-info { display: flex; flex-direction: column; gap: 0.85rem; }
+    .loc-item { display: flex; align-items: flex-start; gap: 1rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+    .loc-icon { font-size: 1.2rem; flex-shrink: 0; padding-top: 0.1rem; }
+    .loc-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 0.15rem; }
+    .loc-val { font-size: 0.92rem; color: #fff; font-weight: 500; }
+
+    /* CONTATO */
+    #contato { background: var(--dark); text-align: center; }
+    .contato-inner { max-width: 620px; margin: 0 auto; }
+    .contato-cards { display: grid; grid-template-columns: 1fr; gap: 1.1rem; margin: 2.5rem 0; }
+    .contato-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem 1.5rem; text-decoration: none; display: flex; align-items: center; gap: 1.25rem; text-align: left; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s; }
+    .contato-card:hover { transform: translateY(-3px); }
+    .contato-card.humano { border-color: rgba(34,197,94,0.25); }
+    .contato-card.humano:hover { border-color: var(--green); box-shadow: 0 8px 32px rgba(34,197,94,0.15); }
+    .contato-icon-big { font-size: 2rem; flex-shrink: 0; }
+    .contato-tag   { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.2rem; }
+    .contato-label { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.05em; color: #fff; margin-bottom: 0.25rem; }
+    .contato-sub   { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .contato-ig { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--pink); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: opacity 0.2s; }
+    .contato-ig:hover { opacity: 0.75; }
+
+    /* FOOTER */
+    footer { background: var(--black); border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+    .footer-logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 1rem; color: #fff; letter-spacing: 0.05em; }
+    .footer-logo span { color: var(--accent); }
+    .footer-copy { font-size: 0.72rem; color: var(--muted); }
+
+    /* FLOAT CTA */
+    .float-cta { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 200; }
+    .float-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.4rem; border-radius: 50px; font-size: 0.88rem; font-weight: 700; text-decoration: none; color: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.4); transition: transform 0.2s, box-shadow 0.2s; }
+    .float-btn:hover { transform: scale(1.05); }
+    .float-btn.wpp { background: #25d366; box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem; }
+      .nav-links { display: none; }
+      .sobre-grid, .localizacao-inner { grid-template-columns: 1fr; }
+      .diferenciais-grid, .pagamento-grid { grid-template-columns: 1fr; }
+      .galeria-placeholder { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">WS<span>.</span>RETÍFICA</a>
+    <ul class="nav-links">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#diferenciais">Diferenciais</a></li>
+      <li><a href="#pagamento">Pagamento</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">🔧 Especialistas em Motor — Franca, SP · Desde 2022</div>
+    <h1 class="hero-title">
+      <span class="block">WS</span>
+      <span class="block accent">RETÍFICA</span>
+    </h1>
+    <div class="hero-slogan"><strong>Seu motor pronto.</strong> Sem enrolação.</div>
+    <div class="hero-line"></div>
+    <div class="hero-trust">
+      <div class="trust-item"><span>🚚</span> Buscamos e entregamos</div>
+      <div class="trust-item"><span>🛡️</span> 90 dias de garantia</div>
+      <div class="trust-item"><span>⚙️</span> Flex &amp; Diesel</div>
+      <div class="trust-item"><span>🔩</span> Venda de peças</div>
+    </div>
+    <div class="hero-buttons">
+      <a href="https://wa.me/5516988308258?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20um%20atendente%20da%20WS%20Retífica." class="btn btn-green" target="_blank" rel="noopener">
+        💬 Falar no WhatsApp
+      </a>
+      <a href="https://wa.me/5516988308258?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20de%20fazer%20um%20orçamento." class="btn btn-green" target="_blank" rel="noopener" style="background-color: #25D366; color: white; font-weight: bold;">
+  🟢 Orçamento rápido
+</a>
+      <a href="https://maps.app.goo.gl/WSG7BecNjuEyeHhw5" class="btn btn-outline" target="_blank" rel="noopener">
+        📍 Como Chegar
+      </a>
+      <a href="https://instagram.com/wsretifica" class="btn btn-pink" target="_blank" rel="noopener">
+        📸 Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div>
+          <div class="section-label">Quem somos</div>
+          <h2 class="section-title">WS<br/>RETIFICA</h2>
+          <p class="section-desc">
+            Na WS Retífica, cada motor é tratado com seriedade. Especializados em motores <strong style="color:#fff">Flex e Diesel</strong>, com diagnóstico preciso, entrega no prazo e sem enrolação. Atendemos em Franca e região desde junho de 2022.
+          </p>
+          <div class="sobre-badges">
+            <span class="badge">Flex</span>
+            <span class="badge">Diesel</span>
+            <span class="badge">Diagnóstico</span>
+            <span class="badge">Venda de Peças</span>
+            <span class="badge">Franca – SP</span>
+          </div>
+          <div class="coleta-banner">
+            <span class="coleta-icon">🚚</span>
+            <div>
+              <div class="coleta-title">Buscamos e entregamos na sua porta</div>
+              <div class="coleta-desc">Seu motor desmontado? A gente busca, retifica e leva de volta novinho. Você não precisa sair de onde está.</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="engine-box">
+            <span class="engine-icon">⚙️</span>
+            <div class="engine-stat">
+              <span class="stat-label">Especialização</span>
+              <span class="stat-val">Flex &amp; Diesel</span>
+            </div>
+            <div class="engine-stat">
+              <span class="stat-label">Coleta &amp; Entrega</span>
+              <span class="stat-val">Inclusa</span>
+            </div>
+            <div class="engine-stat">
+              <span class="stat-label">Garantia</span>
+              <span class="stat-val">90 dias</span>
+            </div>
+            <div class="engine-stat">
+              <span class="stat-label">Funcionamento</span>
+              <span class="stat-val">Seg–Sex · 07h–17h</span>
+            </div>
+            <div class="engine-stat">
+              <span class="stat-label">Localização</span>
+              <span class="stat-val">Franca – SP</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-label">O que fazemos</div>
+      <h2 class="section-title">Serviços &amp; Peças</h2>
+      <p class="section-desc">Serviços completos de retífica e venda de peças para quem precisa.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('servicos-tab', this)">🔧 Serviços</button>
+        <button class="tab-btn" onclick="switchTab('pecas-tab', this)">🔩 Peças para Venda</button>
+      </div>
+
+      <div id="servicos-tab" class="tab-panel active">
+        <div class="servicos-grid">
+          <div class="servico-card">
+            <span class="servico-icon">🔩</span>
+            <div class="servico-name">Retífica Completa</div>
+            <p class="servico-desc">Recuperação completa de motores Flex e Diesel com peças de qualidade e precisão técnica em cada etapa.</p>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">📐</span>
+            <div class="servico-name">Planagem</div>
+            <p class="servico-desc">Planagem de cabeçotes e blocos para superfícies perfeitamente niveladas, evitando vazamentos e superaquecimento.</p>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🪛</span>
+            <div class="servico-name">Serviço de Rosca</div>
+            <p class="servico-desc">Recuperação de roscas danificadas, postiches e recomposição de filetes com precisão e durabilidade.</p>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🔥</span>
+            <div class="servico-name">Solda Especializada</div>
+            <p class="servico-desc">Soldagem em componentes do motor com técnica e material adequado para cada tipo de aplicação.</p>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🔍</span>
+            <div class="servico-name">Diagnóstico</div>
+            <p class="servico-desc">Identificamos o problema antes de qualquer intervenção. Você sabe exatamente o que será feito e quanto vai custar.</p>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🔧</span>
+            <div class="servico-name">Revisão &amp; Ajustes</div>
+            <p class="servico-desc">Revisão preventiva e ajustes finos para manter seu motor no ponto certo por muito mais tempo.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="pecas-tab" class="tab-panel">
+        <div class="servicos-grid">
+          <div class="servico-card">
+            <span class="servico-icon">🔄</span>
+            <div class="servico-name">Virabrequim</div>
+            <p class="servico-desc">Virabrequins para motores Flex e Diesel. Peça nova ou retificada com qualidade garantida.</p>
+            <span class="peca-tag">✅ Venda</span>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🧱</span>
+            <div class="servico-name">Cabeçote</div>
+            <p class="servico-desc">Cabeçotes para diversas aplicações, com opção de peça já planificada e pronta para instalação.</p>
+            <span class="peca-tag">✅ Venda</span>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">🔗</span>
+            <div class="servico-name">Biela</div>
+            <p class="servico-desc">Bielas originais e remanufaturadas para motores a gasolina, etanol e diesel.</p>
+            <span class="peca-tag">✅ Venda</span>
+          </div>
+          <div class="servico-card">
+            <span class="servico-icon">❓</span>
+            <div class="servico-name">Outras Peças</div>
+            <p class="servico-desc">Precisa de alguma peça específica que não está na lista? Consulte nossa disponibilidade pelo WhatsApp.</p>
+            <a href="https://wa.me/5516988308258?text=Olá!%20Gostaria%20de%20consultar%20disponibilidade%20de%20peças%20na%20WS%20Retífica." class="peca-tag" style="text-decoration:none;display:inline-block;margin-top:0.75rem;">💬 Consultar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIFERENCIAIS -->
+  <section id="diferenciais">
+    <div class="container">
+      <div class="section-label">Por que nos escolher</div>
+      <h2 class="section-title">Nossos Diferenciais</h2>
+      <div class="diferenciais-grid">
+        <div class="diferencial">
+          <div class="diferencial-icon">🚚</div>
+          <div>
+            <div class="diferencial-title">Buscamos e Entregamos</div>
+            <p class="diferencial-text">Motor desmontado? A gente vai até você, busca, retifica com cuidado e devolve novinho na sua porta.</p>
+          </div>
+        </div>
+        <div class="diferencial">
+          <div class="diferencial-icon">⚡</div>
+          <div>
+            <div class="diferencial-title">Rapidez na Entrega</div>
+            <p class="diferencial-text">Prazos respeitados. Seu veículo de volta na estrada o mais rápido possível, sem abrir mão da qualidade.</p>
+          </div>
+        </div>
+        <div class="diferencial">
+          <div class="diferencial-icon">💰</div>
+          <div>
+            <div class="diferencial-title">Preço Justo</div>
+            <p class="diferencial-text">Orçamento transparente, sem surpresas. Você aprova o valor antes de qualquer serviço começar.</p>
+          </div>
+        </div>
+        <div class="diferencial">
+          <div class="diferencial-icon">🤝</div>
+          <div>
+            <div class="diferencial-title">Transparência Total</div>
+            <p class="diferencial-text">Mostramos o problema, explicamos a solução e só executamos com sua autorização. Sem enrolação.</p>
+          </div>
+        </div>
+      </div>
+      <div class="garantia-strip">
+        <div class="garantia-num">90</div>
+        <div>
+          <div class="garantia-label">Dias de Garantia em todos os serviços</div>
+          <div class="garantia-sub">Trabalho feito com confiança. Se algo não estiver certo dentro do prazo, a gente resolve. Simples assim.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="container">
+      <div class="section-label">Nosso trabalho</div>
+      <h2 class="section-title">Antes &amp; Depois</h2>
+      <p class="section-desc">Veja na prática a qualidade dos serviços da WS Retífica. Em breve, fotos reais dos nossos trabalhos.</p>
+      <div class="galeria-placeholder">
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+        <div class="foto-slot"><span class="slot-icon">📷</span><span>Em breve</span></div>
+      </div>
+      <div style="text-align:center;margin-top:2rem;">
+        <a href="https://instagram.com/wsretifica" class="btn btn-pink" target="_blank" rel="noopener">
+          📸 Ver mais no Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGAMENTO -->
+  <section id="pagamento">
+    <div class="container">
+      <div class="section-label">Como pagar</div>
+      <h2 class="section-title">Formas de Pagamento</h2>
+      <p class="section-desc">Aceitamos as principais formas de pagamento para sua comodidade.</p>
+      <div class="pagamento-grid">
+        <div class="pag-card">
+          <span class="pag-icon">⚡</span>
+          <div class="pag-name">Pix</div>
+          <div class="pag-desc">Rápido, seguro e sem taxas. A forma mais prática de fechar o serviço.</div>
+        </div>
+        <div class="pag-card">
+          <span class="pag-icon">💳</span>
+          <div class="pag-name">Crédito</div>
+          <div class="pag-desc">Parcele no cartão de crédito e organize seu pagamento com facilidade.</div>
+        </div>
+        <div class="pag-card">
+          <span class="pag-icon">🏧</span>
+          <div class="pag-name">Débito</div>
+          <div class="pag-desc">Pagamento direto, prático e sem burocracia.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="localizacao">
+    <div class="container">
+      <div class="section-label">Onde estamos</div>
+      <h2 class="section-title">Localização</h2>
+      <div class="localizacao-inner">
+        <div class="map-frame">
+          <iframe
+            src="https://maps.google.com/maps?q=Franca,+SP,+Brasil&output=embed"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="loc-info">
+          <div class="loc-item">
+            <span class="loc-icon">📍</span>
+            <div>
+              <div class="loc-label">Cidade</div>
+              <div class="loc-val">Franca – SP</div>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon">📞</span>
+            <div>
+              <div class="loc-label">WhatsApp</div>
+              <div class="loc-val">(16) 98830-8258</div>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="loc-icon">🕗</span>
+            <div>
+              <div class="loc-label">Horário de Funcionamento</div>
+              <div class="loc-val">Segunda a Sexta: 07h – 17h</div>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/WSG7BecNjuEyeHhw5" class="btn btn-outline" target="_blank" rel="noopener">
+            📍 Abrir no Google Maps
+          </a>
+          <a href="https://wa.me/5516988308258?text=Olá!%20Gostaria%20de%20saber%20o%20endereço%20exato%20da%20WS%20Retífica." class="btn btn-green" target="_blank" rel="noopener">
+            💬 Pedir Endereço no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section id="contato">
+    <div class="container">
+      <div class="contato-inner">
+        <div class="section-label">Fale conosco</div>
+        <h2 class="section-title">Entre em Contato</h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center;">
+          Mande uma mensagem agora. Respondemos rápido, sem enrolação.
+        </p>
+        <div class="contato-cards">
+          <a href="https://wa.me/5516988308258?text=Olá!%20Vim%20pelo%20site%20da%20WS%20Retífica%20e%20gostaria%20de%20atendimento." class="contato-card humano" target="_blank" rel="noopener">
+            <span class="contato-icon-big">👨‍🔧</span>
+            <div>
+              <div class="contato-tag">WhatsApp Direto</div>
+              <div class="contato-label">Falar com Atendente</div>
+              <div class="contato-sub">(16) 98830-8258 · Orçamentos, dúvidas, coleta e entrega. Nossa equipe te atende pessoalmente.</div>
+            </div>
+          </a>
+        </div>
+        <a href="https://instagram.com/wsretifica" class="contato-ig" target="_blank" rel="noopener">
+          📸 Siga-nos no Instagram @wsretifica
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">WS<span>.</span>RETÍFICA</div>
+      <div class="footer-copy">© 2025 WS Retífica · Franca – SP · Seg–Sex 07h–17h · (16) 98830-8258</div>
+    </div>
+  </footer>
+
+  <!-- FLOAT CTA -->
+  <div class="float-cta">
+    <a href="https://wa.me/5516988308258?text=Olá!%20Vim%20pelo%20site%20da%20WS%20Retífica." class="float-btn wpp" target="_blank" rel="noopener">
+      💬 WhatsApp
+    </a>
+  </div>
+
+  <script>
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
